@@ -1,0 +1,3 @@
+import './Dashboard.css';
+import React from 'react';import {useAdmin} from '../../context/AdminContext';
+export default function Dashboard(){const {products,categories,orders}=useAdmin();return <><h1>Dashboard</h1><div className="stats">{[['Products',products.length],['Categories',categories.length],['Orders',orders.length],['Out of stock',products.filter(p=>Number(p.quantity)<=0).length]].map(([label,value])=><section key={label}><small>{label}</small><h2>{value}</h2></section>)}</div></>;}

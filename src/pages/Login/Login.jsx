@@ -1,0 +1,4 @@
+import './Login.css';
+import React,{useState} from 'react';
+import {useAdmin} from '../../context/AdminContext';
+export default function Login(){const [email,setEmail]=useState(''),[password,setPassword]=useState('');const {signIn,error,busy}=useAdmin();return <div className="login"><form onSubmit={e=>{e.preventDefault();signIn(email,password);}}><h1>FurniNest Admin</h1><p>Authorized administrators only</p>{error&&<p className="error">{error}</p>}<label>Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input required type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label><button disabled={busy}>Sign in</button></form></div>;}

@@ -1,0 +1,3 @@
+import './Sidebar.css';
+import React from 'react';import {NavLink} from 'react-router-dom';import {useAdmin} from '../../context/AdminContext';
+export default function Sidebar(){const {logout}=useAdmin();return <aside><h2>FurniNest</h2><small>ADMIN PANEL</small>{[['/','Dashboard'],['/products','Products'],['/categories','Categories'],['/orders','Orders']].map(([path,label])=><NavLink key={path} to={path} end>{label}</NavLink>)}<button onClick={logout}>Logout</button></aside>;}
